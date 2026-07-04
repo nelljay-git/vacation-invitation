@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0806">
+  <title>Vacation Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@200;300;400;500;600&family=Dancing+Script:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== INTRO OVERLAY ========== -->
+  <div class="intro-overlay" id="introOverlay">
+    <div class="intro-bg"></div>
+    <div class="intro-content">
+      <div class="intro-ornament">
+        <svg viewBox="0 0 80 12" class="intro-ornament-svg">
+          <rect x="0" y="5" width="20" height="1" fill="currentColor" opacity="0.5"/>
+          <path d="M38 2 L42 6 L38 10 L34 6 Z" fill="currentColor" opacity="0.7"/>
+          <rect x="60" y="5" width="20" height="1" fill="currentColor" opacity="0.5"/>
+        </svg>
+      </div>
+      <p class="intro-greeting" id="introGreeting">You're Invited!</p>
+      <h1 class="intro-title" id="introTitle">Golden Hour Getaway</h1>
+      <p class="intro-sub" id="introSub">Let's chase the sunset together</p>
+      <div class="intro-divider">
+        <span class="gold-line"></span>
+        <span class="gold-diamond"></span>
+        <span class="gold-line"></span>
+      </div>
+      <p class="intro-desc" id="introDesc"></p>
+      <button class="intro-btn" id="introBtn">
+        <span>Open Invitation</span>
+        <span class="btn-shimmer"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== MUSIC ========== -->
+  <button class="music-btn glass" id="musicBtn" aria-label="Toggle music">
+    <svg class="music-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+    <span class="music-label">Play</span>
+  </button>
+  <audio id="bgMusic" loop preload="none"></audio>
+
+  <!-- ========== PARTICLES ========== -->
+  <canvas id="particles" class="particle-canvas"></canvas>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="sun-glow"></div>
+    <div class="sun-core"></div>
+
+    <div class="light-ray ray-1"></div>
+    <div class="light-ray ray-2"></div>
+    <div class="light-ray ray-3"></div>
+    <div class="light-ray ray-4"></div>
+
+    <div class="hero-vignette"></div>
+    <div class="hero-grain"></div>
+
+    <div class="horizon-mountains">
+      <div class="mountain m1"></div>
+      <div class="mountain m2"></div>
+      <div class="mountain m3"></div>
+    </div>
+
+    <div class="hero-ocean"></div>
+
+    <!-- Palm tree SVGs -->
+    <div class="palm-left" aria-hidden="true">
+      <svg viewBox="0 0 80 160" class="palm-svg">
+        <path class="palm-trunk" d="M40,155 Q38,100 42,55" stroke="#8B6914" stroke-width="4" fill="none"/>
+        <path class="palm-frond" d="M42,55 Q20,42 4,52 Q20,32 42,40" fill="#2D5A27"/>
+        <path class="palm-frond" d="M42,55 Q64,42 80,52 Q64,32 42,40" fill="#2D5A27"/>
+        <path class="palm-frond" d="M42,55 Q34,32 26,10 Q38,24 42,40" fill="#2D5A27"/>
+        <path class="palm-frond" d="M42,55 Q50,32 58,10 Q46,24 42,40" fill="#2D5A27"/>
+        <path class="palm-frond" d="M42,55 Q42,32 42,6 Q45,24 42,40" fill="#2D5A27"/>
+      </svg>
+    </div>
+    <div class="palm-right" aria-hidden="true">
+      <svg viewBox="0 0 80 160" class="palm-svg">
+        <path class="palm-trunk" d="M40,155 Q42,100 38,55" stroke="#8B6914" stroke-width="4" fill="none"/>
+        <path class="palm-frond" d="M38,55 Q16,42 2,52 Q16,32 38,40" fill="#2D5A27"/>
+        <path class="palm-frond" d="M38,55 Q60,42 74,52 Q60,32 38,40" fill="#2D5A27"/>
+        <path class="palm-frond" d="M38,55 Q30,32 22,10 Q34,24 38,40" fill="#2D5A27"/>
+        <path class="palm-frond" d="M38,55 Q46,32 54,10 Q42,24 38,40" fill="#2D5A27"/>
+        <path class="palm-frond" d="M38,55 Q38,32 38,6 Q41,24 38,40" fill="#2D5A27"/>
+      </svg>
+    </div>
+
+    <!-- Floating leaves as CSS shapes -->
+    <div class="floating-leaf leaf-1" aria-hidden="true"><div class="leaf-shape"></div></div>
+    <div class="floating-leaf leaf-2" aria-hidden="true"><div class="leaf-shape"></div></div>
+    <div class="floating-leaf leaf-3" aria-hidden="true"><div class="leaf-shape"></div></div>
+    <div class="floating-leaf leaf-4" aria-hidden="true"><div class="leaf-shape"></div></div>
+
+    <div class="hero-content">
+      <div class="hero-ornament-top">
+        <svg viewBox="0 0 80 12" class="ornament-svg">
+          <rect x="0" y="5" width="22" height="1" fill="currentColor" opacity="0.4"/>
+          <path d="M38 2 L42 6 L38 10 L34 6 Z" fill="currentColor" opacity="0.6"/>
+          <rect x="58" y="5" width="22" height="1" fill="currentColor" opacity="0.4"/>
+        </svg>
+      </div>
+      <p class="hero-greeting" id="heroGreeting">You're Invited!</p>
+      <h1 class="hero-title" id="heroTitle">Golden Hour Getaway</h1>
+      <div class="hero-title-underline"></div>
+      <p class="hero-subtitle" id="heroSubtitle">Let's chase the sunset together</p>
+      <p class="hero-description" id="heroDescription"></p>
+
+      <div class="hero-actions">
+        <button class="hero-rsvp-btn" id="heroRsvpBtn">
+          <span>RSVP</span>
+          <span class="btn-shimmer"></span>
+        </button>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>The adventure awaits</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DESTINATION ========== -->
+  <section class="section" id="sectionDestination">
+    <div class="gold-divider top">
+      <span class="gold-line"></span>
+      <span class="gold-diamond"></span>
+      <span class="gold-line"></span>
+    </div>
+    <div class="container">
+      <div class="section-badge fade-in">Destination</div>
+      <h2 class="section-title fade-in">Where We're Going</h2>
+      <div class="destination-card glass fade-in">
+        <div class="card-glow"></div>
+
+        <!-- Island SVG icon -->
+        <div class="dest-icon">
+          <svg viewBox="0 0 120 110" class="island-svg">
+            <ellipse cx="60" cy="92" rx="58" ry="16" fill="#C07A2B" opacity="0.5"/>
+            <rect x="20" y="90" width="80" height="6" rx="3" fill="#E8923A" opacity="0.3"/>
+            <path class="palm-trunk" d="M60,88 Q58,50 62,22" stroke="#8B6914" stroke-width="3.5" fill="none"/>
+            <path class="palm-frond" d="M62,22 Q40,12 18,22 Q40,4 62,14" fill="#2D5A27" opacity="0.85"/>
+            <path class="palm-frond" d="M62,22 Q84,12 106,22 Q84,4 62,14" fill="#2D5A27" opacity="0.85"/>
+            <path class="palm-frond" d="M62,22 Q52,6 42,-8 Q56,6 62,14" fill="#2D5A27" opacity="0.7"/>
+            <path class="palm-frond" d="M62,22 Q72,6 82,-8 Q68,6 62,14" fill="#2D5A27" opacity="0.7"/>
+            <path class="palm-frond" d="M62,22 Q62,6 62,-12 Q65,6 62,14" fill="#2D5A27" opacity="0.6"/>
+            <circle cx="42" cy="88" r="4" fill="#F4C542" opacity="0.5"/>
+            <circle cx="72" cy="84" r="3" fill="#E8923A" opacity="0.4"/>
+            <circle cx="55" cy="86" r="2.5" fill="#D4A847" opacity="0.4"/>
+          </svg>
+        </div>
+
+        <h3 class="dest-name" id="destName"></h3>
+        <p class="dest-desc" id="destDesc"></p>
+        <div class="dest-meta">
+          <div class="dest-meta-item glass-sm">
+            <svg class="meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2"/>
+              <path d="M16 2v4M8 2v4M3 10h18"/>
+            </svg>
+            <span class="meta-label">Date</span>
+            <span class="meta-value" id="destDate"></span>
+          </div>
+          <div class="dest-meta-item glass-sm">
+            <svg class="meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            <span class="meta-label">Meet At</span>
+            <span class="meta-value" id="destTime"></span>
+          </div>
+          <div class="dest-meta-item glass-sm">
+            <svg class="meta-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span class="meta-label">Meeting Point</span>
+            <span class="meta-value" id="destPlace"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== COUNTDOWN ========== -->
+  <section class="section section-dark" id="sectionCountdown">
+    <div class="gold-divider top light">
+      <span class="gold-line"></span>
+      <span class="gold-diamond"></span>
+      <span class="gold-line"></span>
+    </div>
+    <div class="container">
+      <div class="section-badge light fade-in">Counting Down</div>
+      <h2 class="section-title light fade-in">The Adventure Begins In</h2>
+      <div class="countdown-grid fade-in" id="countdownGrid">
+        <div class="countdown-item glass">
+          <span class="countdown-number" id="countDays">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-item glass">
+          <span class="countdown-number" id="countHours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-item glass">
+          <span class="countdown-number" id="countMinutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-item glass">
+          <span class="countdown-number" id="countSeconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ITINERARY ========== -->
+  <section class="section" id="sectionItinerary">
+    <div class="gold-divider top">
+      <span class="gold-line"></span>
+      <span class="gold-diamond"></span>
+      <span class="gold-line"></span>
+    </div>
+    <div class="container">
+      <div class="section-badge fade-in">Schedule</div>
+      <h2 class="section-title fade-in">Our Adventure Plan</h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- ========== PACKING ========== -->
+  <section class="section section-dark" id="sectionPacking">
+    <div class="gold-divider top light">
+      <span class="gold-line"></span>
+      <span class="gold-diamond"></span>
+      <span class="gold-line"></span>
+    </div>
+    <div class="container">
+      <div class="section-badge light fade-in">Packing List</div>
+      <h2 class="section-title light fade-in">Things to Bring</h2>
+      <div class="packing-grid fade-in" id="packingGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========== GUESTS ========== -->
+  <section class="section" id="sectionGuests">
+    <div class="gold-divider top">
+      <span class="gold-line"></span>
+      <span class="gold-diamond"></span>
+      <span class="gold-line"></span>
+    </div>
+    <div class="container">
+      <div class="section-badge fade-in">The Crew</div>
+      <h2 class="section-title fade-in">Fellow Travelers</h2>
+      <div class="guests-grid fade-in" id="guestsGrid"></div>
+      <p class="guests-count fade-in" id="guestsCount"></p>
+    </div>
+  </section>
+
+  <!-- ========== RSVP ========== -->
+  <section class="section section-dark" id="sectionRsvp">
+    <div class="gold-divider top light">
+      <span class="gold-line"></span>
+      <span class="gold-diamond"></span>
+      <span class="gold-line"></span>
+    </div>
+    <div class="container">
+      <div class="section-badge light fade-in">Contact</div>
+      <h2 class="section-title light fade-in">Have Questions?</h2>
+      <div class="contact-card glass fade-in">
+        <div class="card-glow"></div>
+
+        <!-- Person SVG -->
+        <svg class="contact-avatar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 20v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>
+        </svg>
+
+        <p class="contact-label">Reach out to</p>
+        <p class="contact-name" id="contactName"></p>
+        <p class="contact-number" id="contactNumber"></p>
+        <button class="rsvp-btn" id="rsvpBtn">
+          <span class="rsvp-btn-text">RSVP Now</span>
+          <svg class="rsvp-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+          <span class="btn-shimmer"></span>
+        </button>
+      </div>
+    </div>
+    <div class="footer-bg">
+      <div class="container">
+        <div class="gold-divider">
+          <span class="gold-line"></span>
+          <span class="gold-diamond"></span>
+          <span class="gold-line"></span>
+        </div>
+        <p class="footer-text" id="footerText">Made with love for an unforgettable adventure</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== RSVP MODAL ========== -->
+  <div class="modal-overlay" id="rsvpModal">
+    <div class="modal-content glass">
+      <button class="modal-close" id="modalClose">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+      <div class="card-glow"></div>
+
+      <!-- Star SVG -->
+      <svg class="modal-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+        <path d="M12 6v4M10 8h4" stroke-width="1.5"/>
+      </svg>
+
+      <h3 class="modal-title">You're Coming?</h3>
+      <p class="modal-subtitle">Let us know if you'll join the adventure!</p>
+
+      <form class="rsvp-form" id="rsvpForm">
+        <div class="form-group">
+          <label for="guestName">Your Name</label>
+          <input type="text" id="guestName" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label for="guestStatus">Will you join?</label>
+          <select id="guestStatus" required>
+            <option value="">Select response</option>
+            <option value="coming">Coming — wouldn't miss it!</option>
+            <option value="maybe">Maybe — let me check</option>
+            <option value="sorry">Sorry — can't make it</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="guestMessage">Message (optional)</label>
+          <textarea id="guestMessage" rows="3" placeholder="Say something nice..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Send RSVP</button>
+      </form>
+
+      <div class="rsvp-success" id="rsvpSuccess">
+        <svg class="success-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M8 12l3 3 5-5"/>
+        </svg>
+        <p>Thank you! Your response has been submitted.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

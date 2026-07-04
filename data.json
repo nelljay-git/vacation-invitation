@@ -1,0 +1,43 @@
+{
+  "title": "Laag ila Daisy",
+  "subtitle": "Let's chase the sunset together kay mingaw nako ninyo",
+  "destination": "Calumpang daw",
+  "travelDate": "July 7, 2026",
+  "meetingTime": "10:00 AM",
+  "meetingPlace": "Oval Plaza Gensan IDK?",
+  "countdownDate": "2026-07-07T10:00:00+08:00",
+  "contactPerson": "Wneljae Giangan",
+  "contactNumber": "+63 912 345 6789",
+  "description": "Pag di daw ni madayon sumabagon daw mo ni daisy hadlok ra baya kaayo na sya uwu",
+  "backgroundMusic": "weddingsong.mp3",
+  "itinerary": [
+    { "day": "Day 1 \u2014 Jul 7", "title": "Mamutong", "activities": "Mamutong ila daisy kay naa daw butong sa ilahang likod" },
+    { "day": "Day 1 dyapon \u2014 Jul 7", "title": "Magkaon ug butong", "activities": "Kanang butngan daw ug condense ang butong tapos kaonon para lami" },
+    { "day": "Day 1 again \u2014 Jul 7", "title": "Ambot..?", "activities": "Ambot mag unsa pami basi mag theory time" }
+  ],
+  "thingsToBring": [
+    "Vibrator ni Walter",
+    "Swimsuit ni Angelo",
+    "Kwarta",
+    "Sud an ha dili kan on",
+    "Uhm unsa pa?",
+    "Condensed milk",
+    "Inyong asses",
+    "Brief ni Charles",
+    "Dignidad ni Daisy",
+    "Macha ni Cassandra",
+    "Cellopin basi naa sobra makaon",
+    "Tiil"
+  ],
+  "guests": [
+    { "name": "Angelo Tingal" },
+    { "name": "Muadz Guiamat" },
+    { "name": "Cassandra Quintua" },
+    { "name": "Daisy Ray Tibug" },
+    { "name": "Reahmeil Perocillo" },
+    { "name": "Wneljae Giangan" },
+    { "name": "Walter Sun" },
+    { "name": "Chan Chan" },
+    { "name": "Charles Tubo" }
+  ]
+}
